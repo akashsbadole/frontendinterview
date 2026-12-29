@@ -26,8 +26,14 @@ export function Typeahead() {
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") setActiveIndex((index) => Math.min(index + 1, suggestions.length - 1));
           if (event.key === "ArrowUp") setActiveIndex((index) => Math.max(index - 1, 0));
-          if (event.key === "Enter" && activeIndex >= 0) setQuery(suggestions[activeIndex]);
-          if (event.key === "Escape") setQuery("");
+          if (event.key === "Enter" && activeIndex >= 0) {
+            event.preventDefault();
+            setQuery(suggestions[activeIndex]);
+          }
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setQuery("");
+          }
         }}
       />
       {suggestions.length > 0 && (
@@ -38,7 +44,10 @@ export function Typeahead() {
               role="option"
               aria-selected={activeIndex === index}
               key={city}
-              onMouseDown={() => setQuery(city)}
+              onMouseDown={(event) => {
+                event.preventDefault();
+                setQuery(city);
+              }}
             >
               {city}
             </li>

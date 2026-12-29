@@ -23,7 +23,7 @@ export const problemDetails: Record<string, ProblemDetail> = {
   tabs: {
     explanation: "Implement accessible tabs with ARIA roles, roving tabindex, and Arrow Left, Arrow Right, Home, and End keyboard navigation.",
     points: ["tablist, tab, and tabpanel roles", "One tab in the tab sequence", "aria-selected and aria-controls"],
-    code: `function handleKeyDown(event, index) {\n  if (event.key === "ArrowRight\") setActive(tabs[(index + 1) % tabs.length]);\n  if (event.key === "ArrowLeft\") setActive(tabs[(index - 1 + tabs.length) % tabs.length]);\n}`,
+    code: `function handleKeyDown(event, index) {\n  if (event.key === "ArrowRight") setActive(tabs[(index + 1) % tabs.length]);\n  if (event.key === "ArrowLeft") setActive(tabs[(index - 1 + tabs.length) % tabs.length]);\n}`,
   },
   modal: {
     explanation: "Use the native dialog element for focus containment and Escape behavior, while React owns open state and close callbacks.",

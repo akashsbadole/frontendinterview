@@ -11,6 +11,6 @@ export async function addTodo(formData: FormData) {
 }
 
 async function saveTodo(title: string) {
-  // Replace with an authenticated database call.
-  console.log("Saving todo:", title);
+  // Replace this demo persistence boundary with an authenticated database call.
+  void title;
 }

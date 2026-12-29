@@ -48,13 +48,25 @@ export default function InterviewLibrary({ initialId }: { initialId?: string }) 
           };
 
   async function copyCode(code: string) {
-    await navigator.clipboard.writeText(code);
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      const textArea = document.createElement("textarea");
+      textArea.value = code;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.append(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      textArea.remove();
+    }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   }
 
   return (
     <main className="library">
+      <a className="skip-link" href="#problem-content">Skip to problem</a>
       <aside className="library-sidebar">
         <div className="brand">
           <span>Frontend</span>
@@ -69,7 +81,11 @@ export default function InterviewLibrary({ initialId }: { initialId?: string }) 
           value={query}
           placeholder="Example: debounce"
           onChange={(event) => setQuery(event.target.value)}
+          aria-describedby="problem-search-status"
         />
+        <p id="problem-search-status" className="sr-only" aria-live="polite">
+          {filtered.length} matching interview problems
+        </p>
 
         <div className="filters" aria-label="Categories">
           {categories.map((item) => (
@@ -99,7 +115,7 @@ export default function InterviewLibrary({ initialId }: { initialId?: string }) 
       </aside>
 
       {selected ? (
-        <article className="detail">
+        <article className="detail" id="problem-content">
           <header className="detail-header">
             <div>
               <p className="eyebrow">{selected.category}</p>
@@ -130,8 +146,13 @@ export default function InterviewLibrary({ initialId }: { initialId?: string }) 
           <section className="code-panel">
             <div className="code-header">
               <span>Code</span>
-              <button onClick={() => copyCode(selected.code)}>{copied ? "Copied" : "Copy"}</button>
+              <button onClick={() => copyCode(selected.code)} aria-label="Copy interview code">
+                {copied ? "Copied" : "Copy"}
+              </button>
             </div>
+            <span className="sr-only" role="status" aria-live="polite">
+              {copied ? "Interview code copied" : ""}
+            </span>
             <pre><code>{selected.code}</code></pre>
           </section>
         </article>

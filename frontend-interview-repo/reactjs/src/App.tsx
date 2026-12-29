@@ -15,7 +15,7 @@ import { Stopwatch } from "./problems/12-stopwatch/Stopwatch";
 import { FormValidation } from "./problems/13-form-validation/FormValidation";
 import { ShoppingCart } from "./problems/14-shopping-cart/ShoppingCart";
 import { Typeahead } from "./problems/15-typeahead/Typeahead";
-import { ThemeProvider, ThemeToggle } from "./problems/16-theme-context/ThemeContext";
+import { ThemeToggle } from "./problems/16-theme-context/ThemeContext";
 import { FileUpload } from "./problems/18-file-upload/FileUpload";
 import { Stepper } from "./problems/19-stepper/Stepper";
 import { FetchAbort } from "./problems/20-fetch-abort/FetchAbort";
@@ -67,7 +67,18 @@ export default function App() {
   const [copied, setCopied] = useState(false);
 
   async function copyCode() {
-    await navigator.clipboard.writeText(detail.code);
+    try {
+      await navigator.clipboard.writeText(detail.code);
+    } catch {
+      const textArea = document.createElement("textarea");
+      textArea.value = detail.code;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.append(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      textArea.remove();
+    }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   }
@@ -76,11 +87,12 @@ export default function App() {
   if (showIndex) {
     return (
       <main className="app-shell">
+        <a className="skip-link" href="#problem-index-content">Skip to problem index</a>
         <aside className="sidebar">
           <h1>Frontend Coding Interview</h1>
           <a className="index-link" href="#/problem/counter">Open first problem</a>
         </aside>
-        <section className="problem-stage">
+        <section className="problem-stage" id="problem-index-content">
           <h2>React Interview Problem Index</h2>
           <div className="index-grid">
             {problems.map(([slug, problemLabel], index) => (
@@ -97,6 +109,7 @@ export default function App() {
 
   return (
     <main className="app-shell">
+      <a className="skip-link" href="#problem-content">Skip to problem</a>
       <aside className="sidebar">
         <h1>Frontend Coding Interview</h1>
         <a className="index-link" href="#/problem-index">View problem index</a>
@@ -114,7 +127,7 @@ export default function App() {
         </nav>
       </aside>
 
-      <section className="problem-stage">
+      <section className="problem-stage" id="problem-content">
         <h2>{label}</h2>
         <div className="problem-layout">
           <section className="demo-column">
@@ -148,8 +161,11 @@ export default function App() {
 
             <div className="code-header">
               <strong>Code</strong>
-              <button onClick={copyCode}>{copied ? "Copied" : "Copy"}</button>
+              <button onClick={copyCode} aria-label="Copy interview code">{copied ? "Copied" : "Copy"}</button>
             </div>
+            <span className="sr-only" role="status" aria-live="polite">
+              {copied ? "Interview code copied" : ""}
+            </span>
             <pre><code>{detail.code}</code></pre>
           </article>
         </div>
