@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Counter } from "./problems/01-counter/Counter";
 import { TodoApp } from "./problems/02-todo-app/TodoApp";
@@ -20,55 +20,139 @@ import { FileUpload } from "./problems/18-file-upload/FileUpload";
 import { Stepper } from "./problems/19-stepper/Stepper";
 import { FetchAbort } from "./problems/20-fetch-abort/FetchAbort";
 import { PasswordStrength } from "./problems/17-password-strength/PasswordStrength";
+import { problemDetails } from "./problemDetails";
+import { seniorInterviewDetails } from "./seniorInterviewDetails";
 
 const problems = [
-  ["Counter", Counter],
-  ["Todo App", TodoApp],
-  ["Accordion", Accordion],
-  ["Tabs", Tabs],
-  ["Modal", Modal],
-  ["Debounced Search", DebouncedSearch],
-  ["Infinite List", InfiniteList],
-  ["Paginated Table", PaginatedTable],
-  ["Progress Bar", ProgressBar],
-  ["Star Rating", StarRating],
-  ["Traffic Light", TrafficLight],
-  ["Stopwatch", Stopwatch],
-  ["Form Validation", FormValidation],
-  ["Shopping Cart", ShoppingCart],
-  ["Typeahead", Typeahead],
-  ["Theme Context", ThemeToggle],
-  ["Password Strength", PasswordStrength],
-  ["File Upload", FileUpload],
-  ["Stepper", Stepper],
-  ["Fetch and Abort", FetchAbort],
+  ["counter", "Counter", Counter],
+  ["todo-app", "Todo App", TodoApp],
+  ["accordion", "Accordion", Accordion],
+  ["tabs", "Tabs", Tabs],
+  ["modal", "Modal", Modal],
+  ["debounced-search", "Debounced Search", DebouncedSearch],
+  ["infinite-list", "Infinite List", InfiniteList],
+  ["paginated-table", "Paginated Table", PaginatedTable],
+  ["progress-bar", "Progress Bar", ProgressBar],
+  ["star-rating", "Star Rating", StarRating],
+  ["traffic-light", "Traffic Light", TrafficLight],
+  ["stopwatch", "Stopwatch", Stopwatch],
+  ["form-validation", "Form Validation", FormValidation],
+  ["shopping-cart", "Shopping Cart", ShoppingCart],
+  ["typeahead", "Typeahead", Typeahead],
+  ["theme-context", "Theme Context", ThemeToggle],
+  ["password-strength", "Password Strength", PasswordStrength],
+  ["file-upload", "File Upload", FileUpload],
+  ["stepper", "Stepper", Stepper],
+  ["fetch-abort", "Fetch and Abort", FetchAbort],
 ] as const;
 
 export default function App() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [Problem] = [problems[activeIndex][1]];
+  const getIndexFromHash = () => {
+    const slug = window.location.hash.replace("#/problem/", "");
+    const index = problems.findIndex(([problemSlug]) => problemSlug === slug);
+    return index >= 0 ? index : 0;
+  };
+
+  const [activeIndex, setActiveIndex] = useState(getIndexFromHash);
+
+  useEffect(() => {
+    const handleHashChange = () => setActiveIndex(getIndexFromHash());
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  const [, label, Problem] = problems[activeIndex];
+  const detail = problemDetails[problems[activeIndex][0]];
+  const seniorDetail = seniorInterviewDetails[problems[activeIndex][0]];
+  const [copied, setCopied] = useState(false);
+
+  async function copyCode() {
+    await navigator.clipboard.writeText(detail.code);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1200);
+  }
+  const showIndex = window.location.hash === "#/problem-index";
+
+  if (showIndex) {
+    return (
+      <main className="app-shell">
+        <aside className="sidebar">
+          <h1>Frontend Coding Interview</h1>
+          <a className="index-link" href="#/problem/counter">Open first problem</a>
+        </aside>
+        <section className="problem-stage">
+          <h2>React Interview Problem Index</h2>
+          <div className="index-grid">
+            {problems.map(([slug, problemLabel], index) => (
+              <a className="index-card" href={`#/problem/${slug}`} key={slug}>
+                <strong>{String(index + 1).padStart(2, "0")}. {problemLabel}</strong>
+                <span>Open problem</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="app-shell">
       <aside className="sidebar">
         <h1>Frontend Coding Interview</h1>
+        <a className="index-link" href="#/problem-index">View problem index</a>
         <nav aria-label="Problems">
-          {problems.map(([label], index) => (
-            <button
-              key={label}
+          {problems.map(([slug, problemLabel], index) => (
+            <a
+              key={slug}
+              href={`#/problem/${slug}`}
               className={index === activeIndex ? "active" : ""}
               aria-current={index === activeIndex ? "page" : undefined}
-              onClick={() => setActiveIndex(index)}
             >
-              {String(index + 1).padStart(2, "0")} - {label}
-            </button>
+              {String(index + 1).padStart(2, "0")} - {problemLabel}
+            </a>
           ))}
         </nav>
       </aside>
 
       <section className="problem-stage">
-        <h2>{problems[activeIndex][0]}</h2>
-        <Problem />
+        <h2>{label}</h2>
+        <div className="problem-layout">
+          <section className="demo-column">
+            <h3>Runnable demo</h3>
+            <Problem />
+          </section>
+
+          <article className="explanation-column">
+            <h3>Best answer</h3>
+            <p>{detail.explanation}</p>
+            <p><strong>Senior interview answer:</strong> {seniorDetail.seniorAnswer}</p>
+            <p><strong>Complexity:</strong> {seniorDetail.complexity}</p>
+            <ul>
+              {detail.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
+
+            <h4>Edge cases</h4>
+            <ul>
+              {seniorDetail.edgeCases.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+
+            <h4>Common pitfalls</h4>
+            <ul>
+              {seniorDetail.pitfalls.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+
+            <h4>Likely follow-up questions</h4>
+            <ul>
+              {seniorDetail.followUps.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+
+            <div className="code-header">
+              <strong>Code</strong>
+              <button onClick={copyCode}>{copied ? "Copied" : "Copy"}</button>
+            </div>
+            <pre><code>{detail.code}</code></pre>
+          </article>
+        </div>
       </section>
     </main>
   );

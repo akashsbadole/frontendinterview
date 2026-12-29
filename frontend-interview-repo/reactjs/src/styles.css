@@ -42,12 +42,81 @@ button, input, select { font: inherit; }
   cursor: pointer;
 }
 
+.sidebar a {
+  display: block;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.sidebar a:hover,
+.sidebar a.active { background: #34415f; }
+
+.sidebar .index-link {
+  margin-bottom: 8px;
+  color: #dbe8ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .sidebar button:hover,
 .sidebar button.active { background: #34415f; }
 
 .problem-stage {
   min-width: 0;
   padding: 32px;
+}
+
+.problem-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.8fr) minmax(420px, 1.2fr);
+  align-items: start;
+  gap: 18px;
+  max-width: 1200px;
+}
+
+.demo-column,
+.explanation-column {
+  min-width: 0;
+}
+
+.explanation-column {
+  border: 1px solid #d7dfeb;
+  border-radius: 12px;
+  padding: 18px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgb(23 32 51 / 7%);
+}
+
+.explanation-column h3,
+.demo-column h3 { margin-top: 0; }
+.explanation-column h4 { margin: 18px 0 6px; }
+.explanation-column p { line-height: 1.65; }
+.explanation-column ul { line-height: 1.7; }
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  border-radius: 8px 8px 0 0;
+  padding: 8px 10px;
+  color: #dbe6f8;
+  background: #202838;
+}
+
+.explanation-column pre {
+  min-height: 180px;
+  max-height: 480px;
+  margin: 0;
+  overflow: auto;
+  border-radius: 0 0 8px 8px;
+  padding: 16px;
+  color: #e5edf8;
+  background: #111827;
+  line-height: 1.55;
+  white-space: pre-wrap;
 }
 
 .panel {
@@ -62,6 +131,29 @@ button, input, select { font: inherit; }
 .row { display: flex; align-items: center; gap: 10px; }
 
 .grid { display: grid; gap: 12px; }
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  max-width: 900px;
+}
+
+.index-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #dae2ed;
+  border-radius: 8px;
+  padding: 14px;
+  color: #172033;
+  background: #fff;
+  text-decoration: none;
+}
+
+.index-card:hover { border-color: #5873a3; background: #eef4ff; }
+.index-card span { color: #64748b; font-size: 12px; }
 
 button {
   border: 1px solid #aeb8c7;
@@ -90,4 +182,5 @@ th, td { border-bottom: 1px solid #dde3ec; padding: 10px; text-align: left; }
   .sidebar { position: static; }
   .sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .problem-stage { padding: 20px; }
+  .problem-layout { grid-template-columns: 1fr; }
 }

@@ -1,14 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { interviewProblems } from "../lib/interviewCatalog";
 
 const categories = ["All", "JavaScript", "React", "Next.js", "HTML/CSS"] as const;
 
-export default function InterviewLibrary() {
+export default function InterviewLibrary({ initialId }: { initialId?: string }) {
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState(interviewProblems[0].id);
+  const [selectedId, setSelectedId] = useState(
+    initialId && interviewProblems.some((problem) => problem.id === initialId)
+      ? initialId
+      : interviewProblems[0].id
+  );
   const [copied, setCopied] = useState(false);
 
   const filtered = useMemo(() => {
@@ -22,6 +27,25 @@ export default function InterviewLibrary() {
   }, [category, query]);
 
   const selected = filtered.find((problem) => problem.id === selectedId) ?? filtered[0];
+  const seniorGuidance = selected?.category === "JavaScript"
+    ? {
+        complexity: "State the average and worst-case complexity, recursion depth, memory usage, and mutation behavior.",
+        edgeCases: ["Invalid or empty input", "Duplicate values", "Large collections", "Asynchronous failure or cancellation"],
+      }
+    : selected?.category === "React"
+      ? {
+          complexity: "Account for state updates, array/list work, re-renders, subscriptions, and DOM or API cost.",
+          edgeCases: ["Empty/loading/error states", "Rapid repeated events", "Unmount and stale callbacks", "Keyboard and assistive technology"],
+        }
+      : selected?.category === "Next.js"
+        ? {
+            complexity: "Consider server cost, client bundle, cache behavior, streaming boundaries, and request or database latency.",
+            edgeCases: ["Authentication and authorization", "Cache invalidation", "Hydration mismatch", "Not found and failure states"],
+          }
+        : {
+            complexity: "Consider layout, paint, browser support, accessibility, and responsive behavior.",
+            edgeCases: ["Mobile viewport", "Zoom and font scaling", "Keyboard navigation", "High contrast and reduced motion"],
+          };
 
   async function copyCode(code: string) {
     await navigator.clipboard.writeText(code);
@@ -36,6 +60,7 @@ export default function InterviewLibrary() {
           <span>Frontend</span>
           <strong>Interview Library</strong>
         </div>
+        <Link className="index-link" href="/problems">View all problem links</Link>
 
         <label className="search-label" htmlFor="problem-search">Search problems</label>
         <input
@@ -61,14 +86,14 @@ export default function InterviewLibrary() {
 
         <nav className="problem-list" aria-label="Interview problems">
           {filtered.map((problem) => (
-            <button
+            <Link
               key={problem.id}
+              href={`/problems/${problem.id}`}
               className={selected?.id === problem.id ? "problem active" : "problem"}
-              onClick={() => setSelectedId(problem.id)}
             >
               <span>{problem.title}</span>
               <small>{problem.difficulty}</small>
-            </button>
+            </Link>
           ))}
         </nav>
       </aside>
@@ -88,6 +113,12 @@ export default function InterviewLibrary() {
             <p>{selected.explanation}</p>
             <ul>
               {selected.talkingPoints.map((point) => <li key={point}>{point}</li>)}
+            </ul>
+            <p><strong>Senior interview framing:</strong> Explain the requirements, define ownership of data and state, validate the edge cases, then discuss complexity and production trade-offs before code.</p>
+            <p><strong>Complexity and cost:</strong> {seniorGuidance.complexity}</p>
+            <h3>Edge cases and production concerns</h3>
+            <ul>
+              {seniorGuidance.edgeCases.map((item) => <li key={item}>{item}</li>)}
             </ul>
             {selected.reactFile && (
               <p className="source-file">
