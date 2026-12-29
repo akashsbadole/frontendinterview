@@ -22,6 +22,24 @@ import { FetchAbort } from "./problems/20-fetch-abort/FetchAbort";
 import { PasswordStrength } from "./problems/17-password-strength/PasswordStrength";
 import { problemDetails } from "./problemDetails";
 import { seniorInterviewDetails } from "./seniorInterviewDetails";
+import { ConceptView } from "./problems/ConceptView";
+
+const EffectsConcept = () => <ConceptView title="Effects and Lifecycle" />;
+const CustomHooksConcept = () => <ConceptView title="Custom Hooks" />;
+const MemoConcept = () => <ConceptView title="Memoization" />;
+const ReducerConcept = () => <ConceptView title="State Reducers" />;
+const ErrorBoundaryConcept = () => <ConceptView title="Error Boundaries" />;
+const PortalConcept = () => <ConceptView title="Portals" />;
+const SuspenseConcept = () => <ConceptView title="Suspense" />;
+const TestingConcept = () => <ConceptView title="Testing Strategy" />;
+const ReduxConcept = () => <ConceptView title="State Management" />;
+const ReconciliationConcept = () => <ConceptView title="Reconciliation" />;
+const ClosureConcept = () => <ConceptView title="Closures" />;
+const EventLoopConcept = () => <ConceptView title="Event Loop" />;
+const PromiseConcept = () => <ConceptView title="Promises" />;
+const ThisConcept = () => <ConceptView title="this" />;
+const PrototypeConcept = () => <ConceptView title="Prototypes" />;
+const ModulesConcept = () => <ConceptView title="Modules" />;
 
 const problems = [
   ["counter", "Counter", Counter],
@@ -44,6 +62,22 @@ const problems = [
   ["file-upload", "File Upload", FileUpload],
   ["stepper", "Stepper", Stepper],
   ["fetch-abort", "Fetch and Abort", FetchAbort],
+  ["effects-lifecycle", "Effects and Lifecycle", EffectsConcept],
+  ["custom-hooks", "Custom Hooks", CustomHooksConcept],
+  ["memoization", "Memoization", MemoConcept],
+  ["state-reducer", "State Reducers", ReducerConcept],
+  ["error-boundaries", "Error Boundaries", ErrorBoundaryConcept],
+  ["portals", "Portals", PortalConcept],
+  ["suspense", "React Suspense", SuspenseConcept],
+  ["testing-strategy", "Testing Strategy", TestingConcept],
+  ["state-management", "State Management", ReduxConcept],
+  ["reconciliation", "Reconciliation", ReconciliationConcept],
+  ["closures", "Closures", ClosureConcept],
+  ["event-loop", "Event Loop", EventLoopConcept],
+  ["promises", "Promises", PromiseConcept],
+  ["javascript-this", "JavaScript this", ThisConcept],
+  ["prototypes", "Prototypes", PrototypeConcept],
+  ["modules", "Module Systems", ModulesConcept],
 ] as const;
 
 export default function App() {

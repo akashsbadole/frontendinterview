@@ -1,24 +1,19 @@
-# Senior Frontend, React.js, and Next.js Interview Repository
+# Frontend Technical Interview Repository
 
-This repository has two independent projects:
+A React.js and Next.js interview preparation workspace containing runnable demos, technical explanations, code samples, direct problem links, senior-level follow-ups, and accessibility support.
 
-- `nextjs/`: searchable interview library with explanations and code on the same screen
-- `reactjs/`: runnable React/Vite machine-coding problems
+## Projects
 
-## Run Next.js
+| Project | Technology | Purpose |
+|---|---|---|
+| [reactjs](./reactjs) | React 19, Vite, TypeScript | Runnable machine-coding demos and conceptual drills |
+| [nextjs](./nextjs) | Next.js 16, App Router, TypeScript | Searchable technical interview library |
 
-```bash
-cd nextjs
-npm install
-npm run dev
-npm run build
-```
+## Quick Start
 
-Open `http://localhost:3000`.
+### React interview app
 
-## Run React
-
-```bash
+```powershell
 cd reactjs
 npm install
 npm run dev
@@ -26,51 +21,214 @@ npm test
 npm run build
 ```
 
-## Problems
+The React app is usually available at `http://localhost:5173`.
 
-| Folder | Interview topic |
-|---|---|
-| `01-counter` | State updates and functional state |
-| `02-todo-app` | Lists, forms, controlled inputs, immutable updates |
-| `03-accordion` | Conditional content and accessible expansion |
-| `04-tabs` | ARIA tabs and keyboard navigation |
-| `05-modal` | Native dialog, focus behavior, Escape handling |
-| `06-debounced-search` | Custom hooks and debouncing |
-| `07-infinite-list` | Intersection Observer and loading boundaries |
-| `08-paginated-table` | Sorting, pagination, and derived state |
-| `09-progress-bar` | ARIA progress and controlled range input |
-| `10-star-rating` | Hover, selection, radiogroup semantics |
-| `11-traffic-light` | Timers and effect cleanup |
-| `12-stopwatch` | Refs, elapsed time, start/pause/reset |
-| `13-form-validation` | Controlled form state and validation |
-| `14-shopping-cart` | Derived totals and immutable cart state |
-| `15-typeahead` | Combobox keyboard behavior |
-| `16-theme-context` | Context and provider design |
-| `17-password-strength` | Derived memoized validation state |
-| `18-file-upload` | File input and client validation |
-| `19-stepper` | Multi-step workflow |
-| `20-fetch-abort` | Effect cleanup and request cancellation |
+### Next.js interview app
 
-## Next.js coverage
+```powershell
+cd nextjs
+npm install
+npm run dev
+npm run build
+npm start
+```
 
-The `nextjs/` project contains:
+The Next.js app is available at `http://localhost:3000`.
 
-- Server Components and Client Components
-- Dynamic routes and generated metadata
+## React Problem Index
+
+Open:
+
+```text
+#/problem-index
+```
+
+Direct problem links use:
+
+```text
+#/problem/<problem-slug>
+```
+
+Examples:
+
+- `#/problem/counter`
+- `#/problem/todo-app`
+- `#/problem/typeahead`
+- `#/problem/effects-lifecycle`
+
+Each React page contains:
+
+- A runnable demo
+- Best-answer explanation
+- Senior interview framing
+- Complexity
+- Edge cases
+- Common pitfalls
+- Likely follow-up questions
+- Copyable code
+
+## Next.js Problem Index
+
+- `/` - category-based problem cards
+- `/problems` - complete problem index
+- `/problems/<id>` - individual problem
+
+Examples:
+
+- `/problems/debounce`
+- `/problems/server-component`
+- `/problems/parallel-routes`
+- `/problems/box-model`
+
+## Repository Structure
+
+```text
+frontend-interview-repo/
+├── nextjs/
+│   ├── app/
+│   ├── lib/interviewCatalog.ts
+│   ├── proxy.ts
+│   └── package.json
+└── reactjs/
+    ├── src/
+    │   ├── App.tsx
+    │   ├── problemDetails.ts
+    │   ├── seniorInterviewDetails.ts
+    │   └── problems/
+    └── package.json
+```
+
+## React Topics
+
+- Counter
+- Todo application
+- Accordion
+- Accessible tabs
+- Native modal dialog
+- Debounced search
+- Infinite scroll
+- Sorting and pagination
+- Progress bar
+- Star rating
+- Traffic light
+- Stopwatch
+- Form validation
+- Shopping cart
+- Typeahead
+- Theme context
+- Password strength
+- File upload
+- Multi-step stepper
+- Fetch cancellation
+- Effects and lifecycle
+- Custom hooks
+- Memoization
+- State reducers
+- Error boundaries
+- Portals
+- Suspense
+- Testing strategy
+- State management
+- Reconciliation
+- Closures
+- Event loop
+- Promises
+- JavaScript `this`
+- Prototypes
+- ES modules
+
+## Next.js Topics
+
+- Server and Client Components
+- App Router layouts and route groups
+- Dynamic routes
 - Route handlers
-- Suspense and loading/error boundaries
 - Server actions
-- Proxy and login routing
-- Not-found handling
+- Search parameters
+- Parallel and intercepting routes
+- Loading and error UI
+- Suspense and streaming
+- Metadata
+- Proxy
+- Caching and revalidation
+- Static and dynamic rendering
+- Hydration
+- Authentication and authorization
+- Image and font optimization
+- Sitemap and robots
 
+## JavaScript and CSS Topics
 
-## Senior-Level Interview Expectations
+- Debounce and throttle
+- Deep clone and deep equal
+- Two sum
+- Nested arrays
+- Promise pool
+- Retry and backoff
+- Group by
+- Currying
+- Closures
+- Event loop
+- Prototype chain
+- `this` binding
+- ES modules
+- Semantic HTML
+- Flexbox and Grid
+- Responsive design
+- Container queries
+- Positioning and stacking
+- Box model and specificity
 
-- Explain requirements before implementation.
-- Separate domain data, UI state, and derived values.
-- Handle loading, empty, error, and stale-result states.
-- Use stable keys and avoid index keys for reorderable lists.
-- Clean up timers, subscriptions, observers, and requests.
-- Use semantic HTML before custom ARIA.
-- Test behavior, not implementation details.
-- Explain complexity and production trade-offs.
+## Accessibility
+
+Both projects include:
+
+- Semantic landmarks and headings
+- Skip links
+- Visible keyboard focus
+- Screen-reader status text
+- Accessible button labels
+- Keyboard support for tabs, typeahead, and star rating
+- Reduced-motion support
+- Forced-colors support
+
+## Testing
+
+The React project uses Vitest and Testing Library:
+
+```powershell
+cd reactjs
+npm test
+```
+
+Tests cover user-visible behavior rather than component implementation details.
+
+## Interview Answer Structure
+
+1. Clarify requirements and constraints.
+2. Define state, props, and data ownership.
+3. Handle loading, empty, error, and edge states.
+4. Implement the smallest correct solution.
+5. Add keyboard and accessibility behavior.
+6. Discuss complexity and production trade-offs.
+7. Explain testing and follow-up scaling.
+
+## Validation
+
+```powershell
+cd reactjs
+npm run build
+npm test
+
+cd ../nextjs
+npm run build
+```
+
+## Production Security Notes
+
+- Never expose private API keys in client code.
+- Authenticate and authorize server actions and route handlers.
+- Never replace server validation with browser validation.
+- Abort stale requests and prevent stale state updates.
+- Never log secrets or passwords.
+- Validate file type, size, and content server-side.

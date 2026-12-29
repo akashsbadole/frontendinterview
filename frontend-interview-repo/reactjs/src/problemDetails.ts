@@ -105,4 +105,84 @@ export const problemDetails: Record<string, ProblemDetail> = {
     points: ["AbortController cleanup", "Ignore AbortError", "Loading and error boundaries"],
     code: `useEffect(() => {\n  const controller = new AbortController();\n  fetch(url, { signal: controller.signal });\n  return () => controller.abort();\n}, [url]);`,
   },
+  "effects-lifecycle": {
+    explanation: "Effects synchronize React components with external systems. Separate mount setup, dependency updates, and cleanup, and keep event-only work out of effects.",
+    points: ["Declare every real dependency", "Clean timers and subscriptions", "Do not model render derivations as effects"],
+    code: `useEffect(() => {\n  const controller = new AbortController();\n  loadData(controller.signal);\n  return () => controller.abort();\n}, [requestKey]);`,
+  },
+  "custom-hooks": {
+    explanation: "Custom hooks extract reusable stateful behavior while preserving hooks rules and return explicit, typed APIs.",
+    points: ["Names start with use", "Do not call hooks conditionally", "Keep abstractions smaller than components"],
+    code: `function useOnlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    const update = () => setOnline(navigator.onLine);\n    window.addEventListener("online", update);\n    window.addEventListener("offline", update);\n    return () => {\n      window.removeEventListener("online", update);\n      window.removeEventListener("offline", update);\n    };\n  }, []);\n  return online;\n}`,
+  },
+  memoization: {
+    explanation: "Use memoization only for measured expensive work or referentially stable dependencies. It does not replace correct state ownership.",
+    points: ["Profile before optimizing", "Memoize calculations and callbacks deliberately", "Avoid unstable object props"],
+    code: `const visibleItems = useMemo(() => items.filter(predicate), [items, predicate]);\nconst handleDelete = useCallback((id) => remove(id), [remove]);`,
+  },
+  "state-reducer": {
+    explanation: "A reducer centralizes complex transitions behind named actions and keeps state updates predictable and testable.",
+    points: ["Actions describe intent", "Reducers must be pure", "Use one state shape for one workflow"],
+    code: `function reducer(state, action) {\n  switch (action.type) {\n    case "increment": return { count: state.count + action.amount };\n    case "reset": return { count: 0 };\n    default: return state;\n  }\n}`,
+  },
+  "error-boundaries": {
+    explanation: "Error boundaries isolate render and lifecycle failures. Event, server, and async failures require separate handling.",
+    points: ["Place boundaries around meaningful regions", "Log componentDidCatch reports", "Provide retry or navigation"],
+    code: `class ErrorBoundary extends Component {\n  state = { hasError: false };\n  static getDerivedStateFromError() { return { hasError: true }; }\n  componentDidCatch(error, info) { reportError(error, info); }\n  render() { return this.state.hasError ? <p>Unable to render.</p> : this.props.children; }\n}`,
+  },
+  portals: {
+    explanation: "Portals render DOM outside the visual React component hierarchy while preserving React event and state behavior.",
+    points: ["Use for dialogs and floating menus", "Handle focus and body scroll", "Respect stacking contexts"],
+    code: `createPortal(<Modal />, document.getElementById("modal-root"));`,
+  },
+  suspense: {
+    explanation: "Suspense represents an asynchronous boundary. It is not only a loading spinner and should be placed around independent work.",
+    points: ["Use meaningful fallbacks", "Avoid surrounding unrelated content", "Stream independent boundaries"],
+    code: `<Suspense fallback={<ProductSkeleton />}>\n  <AsyncProductList />\n</Suspense>`,
+  },
+  "testing-strategy": {
+    explanation: "Test behavior through accessible queries, external boundaries, and critical user flows rather than component implementation.",
+    points: ["Unit test pure logic", "Integration test user behavior", "Mock network at the boundary"],
+    code: `await user.click(screen.getByRole("button", { name: "Save" }));\nexpect(await screen.findByRole("status")).toHaveTextContent("Saved");`,
+  },
+  "state-management": {
+    explanation: "Choose local state, context, a server cache, or an external store based on update frequency, ownership, and team needs.",
+    points: ["Do not make every value global", "Normalize complex shared data", "Separate server and client state"],
+    code: `const todos = useStore((state) => state.todos);\nconst addTodo = useStore((state) => state.addTodo);`,
+  },
+  reconciliation: {
+    explanation: "React matches elements by type and position and uses keys to preserve item identity across list updates.",
+    points: ["Stable keys identify list items", "Changing type remounts a subtree", "Hooks follow component position"],
+    code: `<ul>{items.map((item) => <TodoItem key={item.id} todo={item} />)}</ul>`,
+  },
+  closures: {
+    explanation: "A closure retains access to its lexical environment even after the outer function has returned.",
+    points: ["Useful for factories and callbacks", "Capture loop variables carefully", "Watch stale effect closures"],
+    code: `function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}`,
+  },
+  "event-loop": {
+    explanation: "The browser runs synchronous work, drains microtasks, and then processes task queue callbacks. Long tasks block rendering.",
+    points: ["Promises run as microtasks", "Timers are task callbacks", "Yield work to avoid blocking interaction"],
+    code: `console.log("sync");\nPromise.resolve().then(() => console.log("microtask"));\nsetTimeout(() => console.log("task"), 0);`,
+  },
+  promises: {
+    explanation: "Promises represent pending, fulfilled, or rejected async work. Await should be paired with try/catch and cancellation when relevant.",
+    points: ["Promise.all fails fast", "Promise.allSettled waits for every result", "Avoid unhandled rejections"],
+    code: `try {\n  const [user, orders] = await Promise.all([fetchUser(), fetchOrders()]);\n} catch (error) {\n  showError(error);\n}`,
+  },
+  "javascript-this": {
+    explanation: "this is determined by call form, binding, constructor, or arrow lexical capture.",
+    points: ["Prefer explicit arguments in functions", "bind or arrow wrappers preserve object context", "Avoid depending on plain-call this"],
+    code: `const handle = object.method.bind(object);\nconst arrow = () => object.value;`,
+  },
+  prototypes: {
+    explanation: "JavaScript objects inherit through prototype chains. Classes are syntax over constructor functions and prototype-based behavior.",
+    points: ["Prefer composition unless inheritance is clear", "Object.create defines prototype links", "Avoid modifying built-in prototypes"],
+    code: `const child = Object.create(parent);\nchild.action = function () { return this.value; };`,
+  },
+  modules: {
+    explanation: "ES modules provide static imports, live bindings, and one module instance. Bundlers can tree-shake unused exports.",
+    points: ["Use named exports for utilities", "Avoid circular dependencies", "Do not confuse default with live binding"],
+    code: `export function sum(values) { return values.reduce((total, value) => total + value, 0); }\nimport { sum } from "./math";`,
+  },
 };

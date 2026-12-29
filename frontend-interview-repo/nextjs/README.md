@@ -1,5 +1,7 @@
 # Next.js Interview Library
 
+A Next.js App Router technical interview library with direct problem routes, explanations, code samples, categories, and senior-level guidance.
+
 Run this project independently:
 
 ```bash
@@ -8,10 +10,32 @@ npm run dev
 npm run build
 ```
 
-The home page provides a searchable technical interview catalog. Each problem displays:
+## Routes
+
+- `/`: category-based problem index
+- `/problems`: complete problem index
+- `/problems/<id>`: individual problem
+
+Examples:
+
+- `/problems/debounce`
+- `/problems/server-component`
+- `/problems/parallel-routes`
+
+## Problem view
+
+Each problem displays:
 
 - Best-answer explanation
 - Difficulty
 - Senior-level talking points
 - Interview code
 - Copy action
+
+## Structure
+
+- `app/page.tsx`: category-based index
+- `app/problems/page.tsx`: complete index
+- `app/problems/[id]/page.tsx`: dynamic problem route
+- `app/InterviewLibrary.tsx`: search, filters, and problem presentation
+- `lib/interviewCatalog.ts`: technical interview catalog
