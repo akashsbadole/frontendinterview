@@ -376,6 +376,39 @@ a {
   font-family: var(--mono);
   font-size: 11px;
 }
+.difficulty-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.difficulty-filters button {
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.difficulty-filters button.active {
+  background: var(--acid);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.difficulty-chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 8px;
+  color: var(--ink) !important;
+  font-family: var(--mono);
+  font-size: 9px !important;
+  text-transform: uppercase;
+}
+.difficulty-easy { background: #b9e769; }
+.difficulty-medium { background: #ffe16b; }
+.difficulty-hard { color: #fff !important; background: #f04f32; }
 .index-empty {
   grid-column: 1 / -1;
   border: 1px dashed var(--ink);

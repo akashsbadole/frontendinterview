@@ -13,6 +13,7 @@ A runnable React, Vite, and TypeScript interview application with 52 linked prob
 - Accessible navigation and keyboard behavior
 - Direct hash problem links
 - Home index search by title or slug
+- Easy, Medium, and Hard difficulty filters
 
 Run this project independently:
 

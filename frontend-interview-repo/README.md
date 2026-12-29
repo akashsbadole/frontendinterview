@@ -29,6 +29,7 @@ React problem index:
 
 The React index includes title and slug search, a live result count, and a clear button.
 React problem pages include implementation, full source, test, edge-case, and follow-up code views.
+Both indexes support Easy, Medium, and Hard difficulty filters.
 
 ### Next.js
 

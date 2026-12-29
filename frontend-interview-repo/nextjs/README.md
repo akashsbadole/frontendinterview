@@ -17,6 +17,7 @@ npm run build
 - `/problems/<id>`: individual problem
 
 The Next.js home index includes text search and category filters.
+- Easy, Medium, and Hard difficulty filters are combined with category search.
 
 Examples:
 

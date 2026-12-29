@@ -113,6 +113,45 @@ const problems = [
   ["memory-gc", "Memory and Garbage Collection", MemoryConcept],
 ] as const;
 
+type Difficulty = "Easy" | "Medium" | "Hard";
+
+const easyProblemSlugs = new Set([
+  "counter",
+  "accordion",
+  "progress-bar",
+  "password-strength",
+  "var-let-const",
+  "equality",
+  "array-methods",
+  "hoisting",
+  "destructuring-spread",
+  "optional-chaining",
+  "map-set",
+  "modules",
+]);
+
+const hardProblemSlugs = new Set([
+  "infinite-list",
+  "paginated-table",
+  "typeahead",
+  "effects-lifecycle",
+  "memoization",
+  "error-boundaries",
+  "suspense",
+  "testing-strategy",
+  "state-management",
+  "execution-context",
+  "microtasks-tasks",
+  "abort-controller",
+  "memory-gc",
+]);
+
+function getDifficulty(slug: string): Difficulty {
+  if (easyProblemSlugs.has(slug)) return "Easy";
+  if (hardProblemSlugs.has(slug)) return "Hard";
+  return "Medium";
+}
+
 export default function App() {
   const nextAppUrl = import.meta.env.VITE_NEXT_APP_URL;
   const getIndexFromHash = () => {
@@ -123,6 +162,7 @@ export default function App() {
 
   const [activeIndex, setActiveIndex] = useState(getIndexFromHash);
   const [searchQuery, setSearchQuery] = useState("");
+  const [difficultyFilter, setDifficultyFilter] = useState<"All" | Difficulty>("All");
 
   useEffect(() => {
     const handleHashChange = () => setActiveIndex(getIndexFromHash());
@@ -139,11 +179,15 @@ export default function App() {
     const normalizedQuery = searchQuery.trim().toLowerCase();
     const filteredProblems = problems
       .map(([slug, problemLabel], index) => ({ slug, problemLabel, index }))
-      .filter(({ slug, problemLabel }) =>
-        !normalizedQuery ||
-        problemLabel.toLowerCase().includes(normalizedQuery) ||
-        slug.includes(normalizedQuery)
-      );
+      .filter(({ slug, problemLabel }) => {
+        const matchesDifficulty =
+          difficultyFilter === "All" || getDifficulty(slug) === difficultyFilter;
+        const matchesSearch =
+          !normalizedQuery ||
+          problemLabel.toLowerCase().includes(normalizedQuery) ||
+          slug.includes(normalizedQuery);
+        return matchesDifficulty && matchesSearch;
+      });
 
     return (
       <main className="app-shell">
@@ -173,6 +217,19 @@ export default function App() {
               <button type="button" onClick={() => setSearchQuery("")}>Clear</button>
             )}
           </div>
+          <div className="difficulty-filters" aria-label="Filter by difficulty">
+            {(["All", "Easy", "Medium", "Hard"] as const).map((difficulty) => (
+              <button
+                type="button"
+                key={difficulty}
+                className={difficultyFilter === difficulty ? "active" : ""}
+                aria-pressed={difficultyFilter === difficulty}
+                onClick={() => setDifficultyFilter(difficulty)}
+              >
+                {difficulty}
+              </button>
+            ))}
+          </div>
           <p id="react-index-search-status" className="index-search-status" role="status" aria-live="polite">
             {filteredProblems.length} of {problems.length} questions
           </p>
@@ -180,7 +237,9 @@ export default function App() {
             {filteredProblems.map(({ slug, problemLabel, index }) => (
               <a className="index-card" href={`#/problem/${slug}`} key={slug}>
                 <strong>{String(index + 1).padStart(2, "0")}. {problemLabel}</strong>
-                <span>Open problem</span>
+                <span className={`difficulty-chip difficulty-${getDifficulty(slug).toLowerCase()}`}>
+                  {getDifficulty(slug)}
+                </span>
               </a>
             ))}
             {filteredProblems.length === 0 && (

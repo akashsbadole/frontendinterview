@@ -9,6 +9,7 @@ const categories = ["All", "JavaScript", "React", "Next.js", "HTML/CSS"] as cons
 export default function InterviewLibrary({ initialId }: { initialId?: string }) {
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
   const [query, setQuery] = useState("");
+  const [difficulty, setDifficulty] = useState<"All" | "Easy" | "Medium" | "Hard">("All");
   const [selectedId, setSelectedId] = useState(
     initialId && interviewProblems.some((problem) => problem.id === initialId)
       ? initialId
@@ -21,11 +22,12 @@ export default function InterviewLibrary({ initialId }: { initialId?: string }) 
     const normalized = query.trim().toLowerCase();
     return interviewProblems.filter((problem) =>
       (category === "All" || problem.category === category) &&
+      (difficulty === "All" || problem.difficulty === difficulty) &&
       (!normalized ||
         problem.title.toLowerCase().includes(normalized) ||
         problem.explanation.toLowerCase().includes(normalized))
     );
-  }, [category, query]);
+  }, [category, difficulty, query]);
 
   const selected = filtered.find((problem) => problem.id === selectedId) ?? filtered[0];
   const seniorGuidance = selected?.category === "JavaScript"
@@ -137,6 +139,20 @@ ${selected.talkingPoints.map((point) => `// - ${point}`).join("\n")}`
               className={category === item ? "filter active" : "filter"}
               aria-pressed={category === item}
               onClick={() => setCategory(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <div className="difficulty-filters" aria-label="Filter by difficulty">
+          {(["All", "Easy", "Medium", "Hard"] as const).map((item) => (
+            <button
+              type="button"
+              key={item}
+              className={difficulty === item ? "active" : ""}
+              aria-pressed={difficulty === item}
+              onClick={() => setDifficulty(item)}
             >
               {item}
             </button>
