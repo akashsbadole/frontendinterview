@@ -410,9 +410,92 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 900px) {
   .library { grid-template-columns: 1fr; }
-  .library-sidebar { position: relative; height: auto; max-height: 430px; }
-  .detail { padding: 24px 18px 44px; }
+  .library-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: auto;
+    max-height: 260px;
+    padding: 12px;
+  }
+  .brand {
+    display: inline-grid;
+    margin: 0 8px 8px;
+  }
+  .brand strong {
+    font-size: 20px;
+  }
+  .search-label {
+    margin-top: 4px;
+  }
+  .search {
+    min-height: 44px;
+  }
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .filter {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+  .problem-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 6px;
+  }
+  .problem {
+    flex: 0 0 210px;
+    min-height: 44px;
+  }
+  .detail { padding: 20px 14px calc(44px + env(safe-area-inset-bottom)); }
+  .detail-header {
+    gap: 12px;
+  }
+  .detail h1,
+  .index-header h1 {
+    font-size: clamp(34px, 12vw, 48px);
+  }
+  .explanation,
+  .code-panel {
+    box-shadow: 5px 5px 0 rgba(23, 25, 21, 0.12);
+  }
+  .explanation {
+    padding: 16px;
+  }
   .index-header { grid-template-columns: 1fr; }
+  .index-page {
+    padding: 28px 12px calc(44px + env(safe-area-inset-bottom));
+  }
+  .index-grid {
+    grid-template-columns: 1fr;
+  }
+  .index-section {
+    padding: 12px;
+  }
+  .index-card {
+    min-height: 64px;
+  }
+  .index-search {
+    grid-template-columns: 1fr;
+  }
+  .index-search label {
+    grid-column: 1;
+  }
+  .index-search input,
+  .index-search button {
+    min-height: 44px;
+  }
+  .code-panel pre,
+  .explanation-column pre {
+    max-height: 420px;
+    font-size: 11px;
+  }
+  .difficulty {
+    flex: 0 0 auto;
+  }
   .workbench-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -422,5 +505,164 @@ button, a { -webkit-tap-highlight-color: transparent; }
   }
   .workbench-tabs button:last-child {
     border-right: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .library-sidebar {
+    max-height: 220px;
+  }
+  .index-link {
+    display: inline-block;
+    min-height: 44px;
+  }
+  .detail-header {
+    align-items: flex-start;
+  }
+  .detail h1,
+  .index-header h1 {
+    font-size: 36px;
+  }
+  .difficulty {
+    padding: 6px 8px;
+  }
+  .cross-project-link {
+    min-height: 44px;
+    align-content: center;
+  }
+  .workbench-tabs button {
+    min-height: 48px;
+  }
+  .index-card {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+  .library,
+  .detail,
+  .index-page,
+  .explanation,
+  .code-panel,
+  .index-section,
+  .index-grid,
+  .problem-search-shell {
+    width: 100%;
+    max-width: 100%;
+  }
+  .library-sidebar {
+    max-height: 210px;
+  }
+  .brand {
+    margin-bottom: 4px;
+  }
+  .brand strong {
+    font-size: 18px;
+  }
+  .brand span,
+  .index-link,
+  .search-label {
+    font-size: 9px;
+  }
+  .search {
+    width: calc(100% - 8px);
+    margin-inline: 4px;
+  }
+  .problem-list {
+    margin-inline: -4px;
+  }
+  .problem {
+    flex-basis: 180px;
+  }
+  .detail,
+  .index-page {
+    min-width: 0;
+  }
+  .detail-header,
+  .index-header {
+    min-width: 0;
+  }
+  .detail h1,
+  .index-header h1 {
+    overflow-wrap: anywhere;
+  }
+  .detail-header {
+    flex-wrap: wrap;
+  }
+  .detail-header > div {
+    min-width: 0;
+  }
+  .explanation,
+  .code-panel,
+  .index-card,
+  .index-section {
+    min-width: 0;
+  }
+  .explanation p,
+  .explanation li,
+  .index-card strong,
+  .index-card span {
+    overflow-wrap: anywhere;
+  }
+  .explanation,
+  .code-panel {
+    box-shadow: 3px 3px 0 rgba(23, 25, 21, 0.14);
+  }
+  .code-panel pre {
+    max-width: 100%;
+    max-height: 360px;
+  }
+  .workbench-tabs {
+    width: 100%;
+  }
+  .workbench-tabs button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .index-grid {
+    grid-template-columns: 1fr;
+  }
+  .index-card {
+    width: 100%;
+  }
+  .index-search input,
+  .index-search button {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .library-sidebar {
+    max-height: 194px;
+  }
+  .brand strong {
+    font-size: 16px;
+  }
+  .problem {
+    flex-basis: 160px;
+  }
+  .detail,
+  .index-page {
+    padding-inline: 8px;
+  }
+  .detail h1,
+  .index-header h1 {
+    font-size: 32px;
+  }
+  .explanation {
+    padding: 12px;
+  }
+  .workbench-tabs button {
+    min-height: 52px;
+    font-size: 8px;
+  }
+  .code-panel pre {
+    padding: 12px;
+  }
+  .difficulty {
+    margin-top: 4px;
   }
 }

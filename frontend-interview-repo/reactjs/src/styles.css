@@ -503,18 +503,50 @@ td {
     grid-template-columns: 1fr;
   }
   .sidebar {
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 40;
     height: auto;
-    max-height: none;
+    max-height: 220px;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid #77796f;
+  }
+  .sidebar::before {
+    display: none;
+  }
+  .sidebar h1 {
+    max-width: none;
+    margin: 0 4px 8px;
+    font-size: 20px;
   }
   .sidebar nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 4px 2px 8px;
+    scrollbar-width: thin;
+  }
+  .sidebar nav a {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .sidebar .index-link {
+    display: inline-flex;
+    min-height: 44px;
+    margin: 0 4px 4px 0;
+    align-items: center;
   }
   .problem-layout {
     grid-template-columns: 1fr;
   }
   .problem-stage {
-    padding: 24px 18px 44px;
+    padding: 20px 14px calc(44px + env(safe-area-inset-bottom));
+  }
+  .problem-stage > h2 {
+    margin-bottom: 18px;
+    font-size: clamp(34px, 12vw, 48px);
   }
   .workbench-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -525,5 +557,172 @@ td {
   }
   .workbench-tabs button:last-child {
     border-right: 0;
+  }
+  .index-grid {
+    grid-template-columns: 1fr;
+  }
+  .index-card {
+    min-height: 64px;
+  }
+  .index-search {
+    grid-template-columns: 1fr;
+  }
+  .index-search label {
+    grid-column: 1;
+  }
+  .index-search button,
+  .index-search input {
+    min-height: 44px;
+  }
+  .explanation-column,
+  .panel {
+    box-shadow: 5px 5px 0 rgba(27, 29, 25, 0.12);
+  }
+  .explanation-column {
+    padding: 16px;
+  }
+  .code-workbench pre,
+  .explanation-column pre {
+    max-height: 420px;
+    font-size: 11px;
+  }
+  button,
+  input,
+  select,
+  a.index-card {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .problem-stage {
+    padding-inline: 10px;
+  }
+  .problem-stage > h2 {
+    font-size: 36px;
+  }
+  .row {
+    align-items: stretch;
+  }
+  .row button,
+  .row input {
+    flex: 1 1 auto;
+  }
+  .workbench-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workbench-tabs button {
+    min-height: 48px;
+  }
+  .concept-portal {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+  .app-shell,
+  .problem-layout,
+  .explanation-column,
+  .demo-column,
+  .code-workbench,
+  .panel,
+  .index-grid {
+    width: 100%;
+    max-width: 100%;
+  }
+  .sidebar {
+    max-height: 196px;
+  }
+  .sidebar h1 {
+    font-size: 18px;
+  }
+  .sidebar .index-link {
+    max-width: calc(50% - 4px);
+    white-space: normal;
+  }
+  .sidebar nav {
+    margin-inline: -2px;
+  }
+  .problem-stage {
+    min-width: 0;
+  }
+  .problem-stage > h2 {
+    overflow-wrap: anywhere;
+  }
+  .explanation-column,
+  .panel,
+  .index-card,
+  .code-workbench {
+    min-width: 0;
+  }
+  .explanation-column p,
+  .explanation-column li,
+  .demo-column p,
+  .demo-column li,
+  .panel p,
+  .panel li {
+    overflow-wrap: anywhere;
+  }
+  .explanation-column,
+  .panel {
+    box-shadow: 3px 3px 0 rgba(27, 29, 25, 0.14);
+  }
+  .code-workbench pre,
+  .explanation-column pre {
+    max-width: 100%;
+    min-height: 180px;
+    max-height: 360px;
+  }
+  .workbench-tabs {
+    width: 100%;
+  }
+  .workbench-tabs button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .index-card {
+    align-items: flex-start;
+  }
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .sidebar {
+    max-height: 180px;
+  }
+  .sidebar h1 {
+    font-size: 16px;
+  }
+  .sidebar nav a {
+    max-width: 180px;
+  }
+  .problem-stage {
+    padding-inline: 8px;
+  }
+  .problem-stage > h2 {
+    font-size: 32px;
+  }
+  .explanation-column,
+  .panel {
+    padding: 12px;
+  }
+  .index-search {
+    gap: 6px;
+  }
+  .workbench-tabs button {
+    min-height: 52px;
+    font-size: 8px;
+  }
+  .code-workbench pre,
+  .explanation-column pre {
+    padding: 12px;
   }
 }
