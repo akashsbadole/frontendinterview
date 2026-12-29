@@ -27,6 +27,9 @@ React problem index:
 #/problem-index
 ```
 
+The React index includes title and slug search, a live result count, and a clear button.
+React problem pages include implementation, full source, test, edge-case, and follow-up code views.
+
 ### Next.js
 
 ```powershell
@@ -42,6 +45,8 @@ Next.js problem routes:
 - `/`
 - `/problems`
 - `/problems/<id>`
+
+The Next.js homepage includes title, ID, explanation, and talking-point search plus category filters.
 
 ## JavaScript Coverage
 
@@ -150,6 +155,38 @@ Next.js:
 cd nextjs
 npm run build
 ```
+
+## Deploy Both Projects to Vercel
+
+This repository has two independent applications. Create two Vercel projects from the same Git repository:
+
+### 1. React project
+
+1. Import the repository in Vercel.
+2. Set **Root Directory** to `reactjs`.
+3. Confirm framework preset **Vite**.
+4. Add environment variable:
+
+```text
+VITE_NEXT_APP_URL=https://your-nextjs-project.vercel.app
+```
+
+5. Deploy. The React app will use `dist/` and serve hash routes from `index.html`.
+
+### 2. Next.js project
+
+1. Create another Vercel project from the same repository.
+2. Set **Root Directory** to `nextjs`.
+3. Confirm framework preset **Next.js**.
+4. Add environment variable:
+
+```text
+NEXT_PUBLIC_REACT_APP_URL=https://your-react-project.vercel.app
+```
+
+5. Deploy.
+
+When both environment variables are configured, each homepage links directly to the other deployment.
 
 ## Interview Answer Structure
 

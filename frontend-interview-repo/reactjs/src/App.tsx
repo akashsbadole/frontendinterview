@@ -23,6 +23,7 @@ import { PasswordStrength } from "./problems/17-password-strength/PasswordStreng
 import { problemDetails } from "./problemDetails";
 import { seniorInterviewDetails } from "./seniorInterviewDetails";
 import { ConceptView } from "./problems/ConceptView";
+import { CodeWorkbench } from "./CodeWorkbench";
 
 const EffectsConcept = () => <ConceptView title="Effects and Lifecycle" />;
 const CustomHooksConcept = () => <ConceptView title="Custom Hooks" />;
@@ -113,6 +114,7 @@ const problems = [
 ] as const;
 
 export default function App() {
+  const nextAppUrl = import.meta.env.VITE_NEXT_APP_URL;
   const getIndexFromHash = () => {
     const slug = window.location.hash.replace("#/problem/", "");
     const index = problems.findIndex(([problemSlug]) => problemSlug === slug);
@@ -120,6 +122,7 @@ export default function App() {
   };
 
   const [activeIndex, setActiveIndex] = useState(getIndexFromHash);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     const handleHashChange = () => setActiveIndex(getIndexFromHash());
@@ -130,43 +133,59 @@ export default function App() {
   const [, label, Problem] = problems[activeIndex];
   const detail = problemDetails[problems[activeIndex][0]];
   const seniorDetail = seniorInterviewDetails[problems[activeIndex][0]];
-  const [copied, setCopied] = useState(false);
-
-  async function copyCode() {
-    try {
-      await navigator.clipboard.writeText(detail.code);
-    } catch {
-      const textArea = document.createElement("textarea");
-      textArea.value = detail.code;
-      textArea.style.position = "fixed";
-      textArea.style.opacity = "0";
-      document.body.append(textArea);
-      textArea.select();
-      document.execCommand("copy");
-      textArea.remove();
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1200);
-  }
   const showIndex = window.location.hash === "#/problem-index";
 
   if (showIndex) {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const filteredProblems = problems
+      .map(([slug, problemLabel], index) => ({ slug, problemLabel, index }))
+      .filter(({ slug, problemLabel }) =>
+        !normalizedQuery ||
+        problemLabel.toLowerCase().includes(normalizedQuery) ||
+        slug.includes(normalizedQuery)
+      );
+
     return (
       <main className="app-shell">
         <a className="skip-link" href="#problem-index-content">Skip to problem index</a>
         <aside className="sidebar">
           <h1>Frontend Coding Interview</h1>
           <a className="index-link" href="#/problem/counter">Open first problem</a>
+          {nextAppUrl && (
+            <a className="index-link" href={nextAppUrl} target="_blank" rel="noreferrer">
+              Open Next.js library
+            </a>
+          )}
         </aside>
         <section className="problem-stage" id="problem-index-content">
           <h2>React Interview Problem Index</h2>
+          <div className="index-search">
+            <label htmlFor="react-index-search">Search React interview questions</label>
+            <input
+              id="react-index-search"
+              type="search"
+              value={searchQuery}
+              placeholder="Try closures, tabs, or promise"
+              onChange={(event) => setSearchQuery(event.target.value)}
+              aria-describedby="react-index-search-status"
+            />
+            {searchQuery && (
+              <button type="button" onClick={() => setSearchQuery("")}>Clear</button>
+            )}
+          </div>
+          <p id="react-index-search-status" className="index-search-status" role="status" aria-live="polite">
+            {filteredProblems.length} of {problems.length} questions
+          </p>
           <div className="index-grid">
-            {problems.map(([slug, problemLabel], index) => (
+            {filteredProblems.map(({ slug, problemLabel, index }) => (
               <a className="index-card" href={`#/problem/${slug}`} key={slug}>
                 <strong>{String(index + 1).padStart(2, "0")}. {problemLabel}</strong>
                 <span>Open problem</span>
               </a>
             ))}
+            {filteredProblems.length === 0 && (
+              <p className="index-empty">No questions match "{searchQuery}".</p>
+            )}
           </div>
         </section>
       </main>
@@ -179,6 +198,11 @@ export default function App() {
       <aside className="sidebar">
         <h1>Frontend Coding Interview</h1>
         <a className="index-link" href="#/problem-index">View problem index</a>
+        {nextAppUrl && (
+          <a className="index-link" href={nextAppUrl} target="_blank" rel="noreferrer">
+            Open Next.js library
+          </a>
+        )}
         <nav aria-label="Problems">
           {problems.map(([slug, problemLabel], index) => (
             <a
@@ -225,14 +249,14 @@ export default function App() {
               {seniorDetail.followUps.map((item) => <li key={item}>{item}</li>)}
             </ul>
 
-            <div className="code-header">
-              <strong>Code</strong>
-              <button onClick={copyCode} aria-label="Copy interview code">{copied ? "Copied" : "Copy"}</button>
-            </div>
-            <span className="sr-only" role="status" aria-live="polite">
-              {copied ? "Interview code copied" : ""}
-            </span>
-            <pre><code>{detail.code}</code></pre>
+            <CodeWorkbench
+              slug={problems[activeIndex][0]}
+              title={label}
+              implementation={detail.code}
+              edgeCases={seniorDetail.edgeCases}
+              pitfalls={seniorDetail.pitfalls}
+              followUps={seniorDetail.followUps}
+            />
           </article>
         </div>
       </section>

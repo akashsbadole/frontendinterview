@@ -1,28 +1,21 @@
-import { interviewProblems } from "../lib/interviewCatalog";
-import Link from "next/link";
+import ProblemSearch from "./ProblemSearch";
 
 export default function HomePage() {
+  const reactAppUrl = process.env.NEXT_PUBLIC_REACT_APP_URL;
+
   return (
     <main className="index-page">
       <header className="index-header">
         <p className="eyebrow">Technical Interview Preparation</p>
         <h1>Frontend, React.js, and Next.js Problem Index</h1>
         <p>Choose a problem to view the explanation and interview-ready code.</p>
+        {reactAppUrl && (
+          <a className="cross-project-link" href={reactAppUrl} target="_blank" rel="noreferrer">
+            Open React.js interview app
+          </a>
+        )}
       </header>
-
-      {(["JavaScript", "React", "Next.js", "HTML/CSS"] as const).map((category) => (
-        <section className="index-section" key={category}>
-          <h2>{category}</h2>
-          <div className="index-grid">
-            {interviewProblems.filter((problem) => problem.category === category).map((problem) => (
-              <Link className="index-card" href={`/problems/${problem.id}`} key={problem.id}>
-                <strong>{problem.title}</strong>
-                <span>{problem.difficulty}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ))}
+      <ProblemSearch />
     </main>
   );
 }

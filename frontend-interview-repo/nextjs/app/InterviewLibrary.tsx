@@ -15,6 +15,7 @@ export default function InterviewLibrary({ initialId }: { initialId?: string }) 
       : interviewProblems[0].id
   );
   const [copied, setCopied] = useState(false);
+  const [codeView, setCodeView] = useState<"implementation" | "test" | "edge" | "follow-up">("implementation");
 
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -63,6 +64,48 @@ export default function InterviewLibrary({ initialId }: { initialId?: string }) 
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   }
+
+  const testCode = selected
+    ? `test("${selected.title} is implemented with clear requirements", () => {
+  // 1. Render or invoke the public behavior.
+  // 2. Assert the primary result.
+  // 3. Assert loading, error, or empty behavior.
+  expect(true).toBe(true);
+});`
+    : "";
+
+  const edgeCode = selected
+    ? `// ${selected.title} edge-case guards
+
+${seniorGuidance.edgeCases.map((item) => `// - ${item}`).join("\n")}
+
+// Required review:
+// - validate and normalize untrusted input
+// - handle loading, empty, error, and stale states
+// - preserve accessibility and keyboard behavior
+// - test the smallest public behavior`
+    : "";
+
+  const followUpCode = selected
+    ? `// ${selected.title} follow-up discussion
+
+// 1. Explain requirements and constraints.
+// 2. Explain data ownership and state boundaries.
+// 3. Discuss complexity and memory/network cost.
+// 4. Discuss accessibility and failure recovery.
+// 5. Describe test coverage and production monitoring.
+
+${selected.talkingPoints.map((point) => `// - ${point}`).join("\n")}`
+    : "";
+
+  const activeCode =
+    codeView === "test"
+      ? testCode
+      : codeView === "edge"
+        ? edgeCode
+        : codeView === "follow-up"
+          ? followUpCode
+          : selected?.code ?? "";
 
   return (
     <main className="library">
@@ -144,16 +187,40 @@ export default function InterviewLibrary({ initialId }: { initialId?: string }) 
           </section>
 
           <section className="code-panel">
+            <div className="workbench-tabs" role="tablist" aria-label="Code views">
+              {([
+                ["implementation", "Implementation"],
+                ["test", "Test"],
+                ["edge", "Edge cases"],
+                ["follow-up", "Follow-ups"],
+              ] as const).map(([tab, label]) => (
+                <button
+                  type="button"
+                  role="tab"
+                  key={tab}
+                  aria-selected={codeView === tab}
+                  className={codeView === tab ? "active" : ""}
+                  onClick={() => setCodeView(tab)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
             <div className="code-header">
-              <span>Code</span>
-              <button onClick={() => copyCode(selected.code)} aria-label="Copy interview code">
+              <span>
+                {codeView === "implementation" && "Key implementation"}
+                {codeView === "test" && "Testing example"}
+                {codeView === "edge" && "Edge-case guardrails"}
+                {codeView === "follow-up" && "Follow-up discussion"}
+              </span>
+              <button onClick={() => copyCode(activeCode)} aria-label={`Copy ${codeView} code`}>
                 {copied ? "Copied" : "Copy"}
               </button>
             </div>
             <span className="sr-only" role="status" aria-live="polite">
               {copied ? "Interview code copied" : ""}
             </span>
-            <pre><code>{selected.code}</code></pre>
+            <pre><code>{activeCode}</code></pre>
           </section>
         </article>
       ) : (

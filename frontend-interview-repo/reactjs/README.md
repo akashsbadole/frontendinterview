@@ -7,10 +7,12 @@ A runnable React, Vite, and TypeScript interview application with 52 linked prob
 - Machine-coding demos
 - JavaScript and React conceptual drills
 - Runnable and copyable code
+- Multi-view code workbench: implementation, full source, test, edge cases, and follow-ups
 - Senior-level explanations
 - Complexity, edge cases, pitfalls, and follow-ups
 - Accessible navigation and keyboard behavior
 - Direct hash problem links
+- Home index search by title or slug
 
 Run this project independently:
 

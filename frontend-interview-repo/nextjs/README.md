@@ -16,6 +16,8 @@ npm run build
 - `/problems`: complete problem index
 - `/problems/<id>`: individual problem
 
+The Next.js home index includes text search and category filters.
+
 Examples:
 
 - `/problems/debounce`
