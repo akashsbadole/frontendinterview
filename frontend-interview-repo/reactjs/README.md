@@ -1,6 +1,6 @@
 # React Interview Problems
 
-A runnable React, Vite, and TypeScript interview application with 36 linked problems.
+A runnable React, Vite, and TypeScript interview application with 52 linked problems.
 
 ## Features
 

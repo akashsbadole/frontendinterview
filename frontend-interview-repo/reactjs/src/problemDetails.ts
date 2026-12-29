@@ -185,4 +185,84 @@ export const problemDetails: Record<string, ProblemDetail> = {
     points: ["Use named exports for utilities", "Avoid circular dependencies", "Do not confuse default with live binding"],
     code: `export function sum(values) { return values.reduce((total, value) => total + value, 0); }\nimport { sum } from "./math";`,
   },
+  "var-let-const": {
+    explanation: "const is for values that should not be reassigned, let is block-scoped and reassignable, and var is function-scoped with legacy hoisting behavior.",
+    points: ["Prefer const, then let", "Avoid var in modern code", "const does not make objects immutable"],
+    code: `const name = "Asha";\nlet count = 0;\ncount += 1;\nconst user = { name };`,
+  },
+  equality: {
+    explanation: "Use === for strict comparison by type and value. Object and array comparison remains reference-based.",
+    points: ["Object.is handles NaN and -0 specifically", "== performs coercion and can be surprising", "Objects are compared by identity"],
+    code: `1 === "1"; // false\nNaN === NaN; // false\nObject.is(NaN, NaN); // true\n[] === []; // false`,
+  },
+  coercion: {
+    explanation: "JavaScript converts values between types in operations and loose comparisons. Explicit conversion makes intent clearer.",
+    points: ["Use explicit Number(), String(), or Boolean()", "Arrays and objects use ToPrimitive", "Avoid ambiguous loose equality"],
+    code: `String(42); // "42"\nNumber("42"); // 42\nBoolean(""); // false`,
+  },
+  "array-methods": {
+    explanation: "map, filter, reduce, find, some, and every express common array transformations and queries.",
+    points: ["map and filter create arrays", "reduce is the most general transform", "some/every short-circuit"],
+    code: `const names = users.filter((user) => user.active).map((user) => user.name);\nconst hasAdmin = users.some((user) => user.role === "admin");`,
+  },
+  hoisting: {
+    explanation: "Declarations are initialized in a scope before execution. function declarations are callable, let/const are in a temporal dead zone, and var reads as undefined.",
+    points: ["Do not rely on accidental hoisting", "Declare values before use", "TDZ errors are preferable to stale undefined values"],
+    code: `console.log(value); // undefined\nvar value = 10;\n// console.log(name); // ReferenceError\nconst name = "Asha";`,
+  },
+  scope: {
+    explanation: "Scope determines lexical name lookup. JavaScript has function, block, module, and global lexical environments.",
+    points: ["Inner scopes capture outer bindings", "let and const are block-scoped", "var ignores block scope"],
+    code: `let name = "global";\n{\n  let name = "block";\n  console.log(name);\n}`,
+  },
+  "call-apply-bind": {
+    explanation: "call and apply invoke immediately with an explicit this value; apply accepts arguments as an array, while bind returns a bound function.",
+    points: ["call and apply differ by argument shape", "bind preserves this for later calls", "Explicit parameters are often simpler"],
+    code: `fn.call(object, 1, 2);\nfn.apply(object, [1, 2]);\nconst bound = fn.bind(object);`,
+  },
+  "map-set": {
+    explanation: "Map stores key-value pairs with identity-based keys. Set stores unique values and can preserve insertion order.",
+    points: ["Map supports arbitrary keys", "Set.has is O(1) average", "Map iteration follows insertion order"],
+    code: `const byId = new Map();\nbyId.set(1, "Asha");\nconst unique = [...new Set([1, 1, 2])];`,
+  },
+  "weak-collections": {
+    explanation: "WeakMap and WeakSet hold weak references to key objects and do not prevent garbage collection.",
+    points: ["WeakMap keys must be objects", "No iteration or size API", "Useful for metadata caches"],
+    code: `const metadata = new WeakMap();\nmetadata.set(element, { selected: true });`,
+  },
+  "iterators-generators": {
+    explanation: "Iterators expose next() and generators use yield to produce sequences lazily.",
+    points: ["Iterable objects implement Symbol.iterator", "Generators preserve paused state", "for...of consumes iterables"],
+    code: `function* range(start, end) {\n  for (let value = start; value <= end; value++) yield value;\n}\n[...range(1, 3)];`,
+  },
+  "destructuring-spread": {
+    explanation: "Destructuring extracts values, while spread copies or expands iterable and object values.",
+    points: ["Use defaults for missing values", "Rest collects remaining values", "Spread objects creates shallow copies"],
+    code: `const { name, role = "user" } = user;\nconst copy = { ...user, name: "Ravi" };`,
+  },
+  "optional-chaining": {
+    explanation: "Optional chaining safely stops property or call access when a value is null or undefined.",
+    points: ["Use only for genuinely optional paths", "It does not turn a missing object into a fallback", "Combine with ?? for defaults"],
+    code: `const city = user?.address?.city ?? "Unknown";`,
+  },
+  "execution-context": {
+    explanation: "An execution context includes lexical scope, variable bindings, this, and the current code position.",
+    points: ["Call stacks contain execution contexts", "Closures retain lexical environments", "Async callbacks create later contexts"],
+    code: `function outer() {\n  const value = 1;\n  return function inner() { return value; };\n}`,
+  },
+  "microtasks-tasks": {
+    explanation: "Tasks represent browser work such as timers and events; microtasks drain after a task and before the next task/render opportunity.",
+    points: ["Promise callbacks are microtasks", "queueMicrotask schedules microtasks", "Do not starve tasks with infinite microtasks"],
+    code: `queueMicrotask(() => console.log("microtask"));\nsetTimeout(() => console.log("task"), 0);`,
+  },
+  "abort-controller": {
+    explanation: "AbortController cancels browser operations that accept a signal, including fetch requests.",
+    points: ["One controller can abort related work", "Catch AbortError separately", "Cleanup controllers on unmount"],
+    code: `const controller = new AbortController();\nfetch("/api/users", { signal: controller.signal });\ncontroller.abort();`,
+  },
+  "memory-gc": {
+    explanation: "The JavaScript runtime automatically reclaims unreachable objects, but reachable listeners, caches, and closures can retain memory.",
+    points: ["Clean event listeners and timers", "Weak collections avoid strong key retention", "Large arrays and DOM references need lifecycle discipline"],
+    code: `useEffect(() => {\n  addEventListener("resize", update);\n  return () => removeEventListener("resize", update);\n}, []);`,
+  },
 };

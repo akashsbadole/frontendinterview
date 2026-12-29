@@ -1,6 +1,6 @@
 # Next.js Interview Library
 
-A Next.js App Router technical interview library with direct problem routes, explanations, code samples, categories, and senior-level guidance.
+A Next.js App Router technical interview library with 85 direct problem routes, explanations, code samples, categories, and senior-level guidance.
 
 Run this project independently:
 

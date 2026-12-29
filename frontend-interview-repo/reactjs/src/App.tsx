@@ -40,6 +40,22 @@ const PromiseConcept = () => <ConceptView title="Promises" />;
 const ThisConcept = () => <ConceptView title="this" />;
 const PrototypeConcept = () => <ConceptView title="Prototypes" />;
 const ModulesConcept = () => <ConceptView title="Modules" />;
+const VarLetConstConcept = () => <ConceptView title="var, let, and const" />;
+const EqualityConcept = () => <ConceptView title="JavaScript Equality" />;
+const TypeCoercionConcept = () => <ConceptView title="Type Coercion" />;
+const ArrayMethodsConcept = () => <ConceptView title="Array Methods" />;
+const HoistingConcept = () => <ConceptView title="Hoisting" />;
+const ScopeConcept = () => <ConceptView title="Scope and Lexical Scope" />;
+const CallApplyBindConcept = () => <ConceptView title="call, apply, and bind" />;
+const MapSetConcept = () => <ConceptView title="Map and Set" />;
+const WeakRefConcept = () => <ConceptView title="WeakMap and WeakSet" />;
+const IteratorsConcept = () => <ConceptView title="Iterators and Generators" />;
+const DestructuringConcept = () => <ConceptView title="Destructuring and Spread" />;
+const OptionalConcept = () => <ConceptView title="Optional Chaining" />;
+const ExecutionContextConcept = () => <ConceptView title="Execution Context" />;
+const MicrotasksConcept = () => <ConceptView title="Microtasks and Tasks" />;
+const AbortConcept = () => <ConceptView title="AbortController" />;
+const MemoryConcept = () => <ConceptView title="Memory and Garbage Collection" />;
 
 const problems = [
   ["counter", "Counter", Counter],
@@ -78,6 +94,22 @@ const problems = [
   ["javascript-this", "JavaScript this", ThisConcept],
   ["prototypes", "Prototypes", PrototypeConcept],
   ["modules", "Module Systems", ModulesConcept],
+  ["var-let-const", "var, let, and const", VarLetConstConcept],
+  ["equality", "JavaScript Equality", EqualityConcept],
+  ["coercion", "Type Coercion", TypeCoercionConcept],
+  ["array-methods", "Array Methods", ArrayMethodsConcept],
+  ["hoisting", "Hoisting", HoistingConcept],
+  ["scope", "Scope and Lexical Scope", ScopeConcept],
+  ["call-apply-bind", "call, apply, and bind", CallApplyBindConcept],
+  ["map-set", "Map and Set", MapSetConcept],
+  ["weak-collections", "WeakMap and WeakSet", WeakRefConcept],
+  ["iterators-generators", "Iterators and Generators", IteratorsConcept],
+  ["destructuring-spread", "Destructuring and Spread", DestructuringConcept],
+  ["optional-chaining", "Optional Chaining", OptionalConcept],
+  ["execution-context", "Execution Context", ExecutionContextConcept],
+  ["microtasks-tasks", "Microtasks and Tasks", MicrotasksConcept],
+  ["abort-controller", "AbortController", AbortConcept],
+  ["memory-gc", "Memory and Garbage Collection", MemoryConcept],
 ] as const;
 
 export default function App() {
